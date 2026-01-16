@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Medical Assistant</title>
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #dbeafe, #fce7f3);
+            font-family: Arial;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card {
+            background: white;
+            width: 420px;
+            padding: 25px;
+            border-radius: 18px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        h2 {
+            text-align: center;
+            color: #1e40af;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            margin-top: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            border: none;
+            background: #1e40af;
+            color: white;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #172554;
+        }
+
+        .response {
+            margin-top: 15px;
+            background: #f3f4f6;
+            padding: 12px;
+            border-radius: 8px;
+            min-height: 80px;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>🩺 AI Medical Assistant</h2>
+
+    <input id="q" placeholder="Ask any medical or health question">
+
+    <button onclick="ask()">Ask AI</button>
+
+    <div class="response" id="ans">Waiting for question...</div>
+</div>
+
+<script>
+async function ask() {
+    const q = document.getElementById("q").value;
+    document.getElementById("ans").innerText = "Thinking...";
+
+    const res = await fetch("/ask", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({question: q})
+    });
+
+    const data = await res.json();
+    document.getElementById("ans").innerText = data.answer;
+}
+</script>
+
+</body>
+</html>
